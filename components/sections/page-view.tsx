@@ -2,6 +2,7 @@ import { CloudImage } from "@/components/site/cloud-image";
 import { LeadForm } from "@/components/site/lead-form";
 import { Prose } from "@/components/site/prose";
 import { btnGold, btnGreen, btnWhite, SmartLink } from "@/components/site/smart-link";
+import { TrialAwareLink } from "@/components/site/trial-cta";
 import { RotatingWords } from "@/components/sections/rotating";
 import { AnimatedHomeStats } from "@/components/sections/stats-animated";
 import { SubjectsExplorer } from "@/components/sections/subjects";
@@ -55,9 +56,14 @@ function ActionButtons({
           ? "inline-flex min-h-12 items-center justify-center rounded-sm border border-white/35 bg-transparent px-8 py-3 text-center text-sm font-medium tracking-[0.04em] text-white transition duration-300 hover:border-white hover:bg-white/10"
           : btnGold;
         return (
-          <SmartLink key={`${button.text}-${index}`} href={button.href} className={index % 2 === 0 ? primary : secondary}>
+          <TrialAwareLink
+            key={`${button.text}-${index}`}
+            href={button.href}
+            text={button.text}
+            className={index % 2 === 0 ? primary : secondary}
+          >
             {button.text}
-          </SmartLink>
+          </TrialAwareLink>
         );
       })}
     </div>

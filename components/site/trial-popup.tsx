@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LeadForm } from "@/components/site/lead-form";
 import { Button } from "@/components/ui/button";
 import type { SiteSettings } from "@/lib/types";
+import { TRIAL_POPUP_EVENT } from "@/components/site/trial-cta";
 
 export function TrialPopup({ settings }: { settings: SiteSettings }) {
   const pathname = usePathname();
@@ -18,6 +19,13 @@ export function TrialPopup({ settings }: { settings: SiteSettings }) {
     const timer = window.setTimeout(() => setOpen(true), 1800);
     return () => window.clearTimeout(timer);
   }, [pathname, popup]);
+
+  useEffect(() => {
+    if (!popup?.form?.fields?.length) return;
+    const openPopup = () => setOpen(true);
+    window.addEventListener(TRIAL_POPUP_EVENT, openPopup);
+    return () => window.removeEventListener(TRIAL_POPUP_EVENT, openPopup);
+  }, [popup]);
 
   if (!open || !popup?.form) return null;
 
