@@ -155,7 +155,7 @@ export function Header({ settings, menus }: { settings: SiteSettings; menus: Men
             ) : null}
             <SmartLink
               href={cta.href}
-              className="ml-3 inline-flex h-7 items-center justify-center rounded-md bg-[#1b3a2a] px-3 text-[6px] font-semibold tracking-[0.08em] text-black shadow-sm whitespace-nowrap transition hover:bg-[#14261c] hover:shadow-md"
+              className="ml-3 inline-flex h-7 items-center justify-center rounded-md bg-[#1b3a2a] px-3 text-[6px] font-semibold tracking-[0.08em] text-white shadow-sm whitespace-nowrap transition hover:bg-[#14261c] hover:shadow-md"
             >
               {cta.text}
             </SmartLink>
