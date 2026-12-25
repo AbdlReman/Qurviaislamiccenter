@@ -80,9 +80,13 @@ export default async function Page({ params }: Props) {
     return <HtmlFallback html={doc.contentHtml} title={doc.title} />;
   }
   const hasStats = doc.sections.some((section) => section.type === "stats");
+  const sections =
+    doc.path === "/"
+      ? [...doc.sections.filter((section) => section.type !== "faq"), ...doc.sections.filter((section) => section.type === "faq")]
+      : doc.sections;
   return (
     <>
-      {doc.sections.map((section, index) => (
+      {sections.map((section, index) => (
         <SectionView key={section.id || `${section.type}-${index}`} section={section} pagePath={doc.path} />
       ))}
       {doc.path === "/" && !hasStats ? <HomeStatsSection /> : null}
